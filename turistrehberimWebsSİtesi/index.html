@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Turist Rehberim - Profesyonel Tur Rehberleri Platformu</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    
+    <!-- Google Sign-In SDK -->
+    <script src="https://accounts.google.com/gsi/client" async defer></script>
+    
+    <!-- Facebook SDK -->
+    <script async defer crossorigin="anonymous" src="https://connect.facebook.net/tr_TR/sdk.js"></script>
+    
+    <!-- Apple Sign-In SDK -->
+    <script type="text/javascript" src="https://appleid.cdn-apple.com/appleauth/static/jsapi/appleid/1/en_US/appleid.auth.js"></script>
+    
+    <!-- Google Maps API -->
+    <script async defer
+        src="https://maps.googleapis.com/maps/api/js?key=YOUR_GOOGLE_MAPS_API_KEY&libraries=places&callback=initMap">
+    </script>
+    
+    <!-- PayPal SDK -->
+    <script src="https://www.paypal.com/sdk/js?client-id=YOUR_PAYPAL_CLIENT_ID&currency=TRY"></script>
+    
+    <!-- Stripe SDK -->
+    <script src="https://js.stripe.com/v3/"></script>
+    
+    <!-- Google Pay API -->
+    <script src="https://pay.google.com/gp/p/js/pay.js"></script>
+</head>
+<body>
+    <header>
+        <div class="header-content">
+            <h1><i class="fas fa-compass"></i> Turist Rehberim</h1>
+            <nav>
+                <a href="#home" class="active"><i class="fas fa-home"></i> Ana Sayfa</a>
+                <a href="#guides"><i class="fas fa-users"></i> Rehberler</a>
+                <a href="#create-tour"><i class="fas fa-plus-circle"></i> Tur Oluştur</a>
+                <a href="#contact"><i class="fas fa-envelope"></i> İletişim</a>
+            </nav>
+            <div class="auth-buttons">
+                <button class="login-btn"><i class="fas fa-sign-in-alt"></i> Giriş Yap</button>
+                <button class="register-btn"><i class="fas fa-user-plus"></i> Kayıt Ol</button>
+            </div>
+        </div>
+    </header>
+
+    <section id="home" class="hero-section">
+        <div class="hero-content">
+            <h2>Keşfetmeye hazır mısın?</h2>
+            <p>Deneyimli rehberlerle unutulmaz turlar seni bekliyor!</p>
+            <div class="search-box">
+                <input type="text" placeholder="Nereye gitmek istersiniz?">
+                <button><i class="fas fa-search"></i> Tur Ara</button>
+            </div>
+        </div>
+    </section>
+
+    <section id="guides" class="guides-section">
+        <h2><i class="fas fa-star"></i> Popüler Rehberler</h2>
+        <div class="guides-grid">
+            <div class="guide-card">
+                <img src="https://via.placeholder.com/150" alt="Ahmet Yıldız">
+                <div class="guide-info">
+                    <h3>Ahmet Yıldız</h3>
+                    <p class="specialty">İstanbul Uzmanı</p>
+                    <p class="tour-name">İstanbul - Tarihi Yarımada Turu</p>
+                    <div class="rating">
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star-half-alt"></i>
+                        <span>(4.5)</span>
+                    </div>
+                    <button class="contact-guide">Rehberle İletişime Geç</button>
+                </div>
+            </div>
+            <div class="guide-card">
+                <img src="https://via.placeholder.com/150" alt="Elif Kaya">
+                <div class="guide-info">
+                    <h3>Elif Kaya</h3>
+                    <p class="specialty">Kapadokya Uzmanı</p>
+                    <p class="tour-name">Kapadokya - Balon Macerası</p>
+                    <div class="rating">
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <span>(5.0)</span>
+                    </div>
+                    <button class="contact-guide">Rehberle İletişime Geç</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="create-tour" class="create-tour-section">
+        <h2><i class="fas fa-plus-circle"></i> Kendi Turunu Oluştur</h2>
+        <div class="form-container">
+            <form class="tour-form">
+                <div class="form-group">
+                    <label for="tour-name">Tur Adı</label>
+                    <input type="text" id="tour-name" placeholder="Örn: İstanbul Tarihi Yarımada Turu" required>
+                </div>
+                <div class="form-group">
+                    <label for="location">Lokasyon</label>
+                    <input type="text" id="location" placeholder="Örn: İstanbul, Sultanahmet" required>
+                </div>
+                <div class="form-group">
+                    <label for="duration">Tur Süresi</label>
+                    <input type="text" id="duration" placeholder="Örn: 4 saat" required>
+                </div>
+                <div class="form-group">
+                    <label for="price">Fiyat (TL)</label>
+                    <input type="number" id="price" placeholder="Örn: 500" required>
+                </div>
+                <div class="form-group">
+                    <label for="description">Tur Açıklaması</label>
+                    <textarea id="description" placeholder="Turunuz hakkında detaylı bilgi verin..." required></textarea>
+                </div>
+                <div class="form-group">
+                    <label for="max-participants">Maksimum Katılımcı Sayısı</label>
+                    <input type="number" id="max-participants" placeholder="Örn: 10" required>
+                </div>
+                <button type="submit" class="submit-btn"><i class="fas fa-check"></i> Turu Oluştur</button>
+            </form>
+        </div>
+    </section>
+
+    <section id="create-route" class="create-route-section">
+        <h2><i class="fas fa-route"></i> Kendi Rotanı Oluştur</h2>
+        <div class="route-container">
+            <div class="route-form">
+                <div class="form-group">
+                    <label for="start-point">Başlangıç Noktası</label>
+                    <input type="text" id="start-point" placeholder="Örn: İstanbul Havalimanı" required>
+                </div>
+                <div class="form-group">
+                    <label for="end-point">Bitiş Noktası</label>
+                    <input type="text" id="end-point" placeholder="Örn: Kapadokya" required>
+                </div>
+                <div class="form-group">
+                    <label for="waypoints">Uğrak Noktaları (Opsiyonel)</label>
+                    <input type="text" id="waypoints" placeholder="Örn: Pamukkale, Efes">
+                </div>
+                <div class="form-group">
+                    <label for="travel-mode">Seyahat Modu</label>
+                    <select id="travel-mode">
+                        <option value="DRIVING">Araç</option>
+                        <option value="BICYCLING">Bisiklet</option>
+                        <option value="WALKING">Yürüyüş</option>
+                    </select>
+                </div>
+                <button type="button" id="calculate-route" class="submit-btn">
+                    <i class="fas fa-route"></i> Rotayı Hesapla
+                </button>
+            </div>
+            <div class="map-container">
+                <div id="map"></div>
+                <div class="route-info">
+                    <h3>Rota Bilgileri</h3>
+                    <div id="route-details">
+                        <p><i class="fas fa-road"></i> Toplam Mesafe: <span id="total-distance">-</span></p>
+                        <p><i class="fas fa-clock"></i> Tahmini Süre: <span id="total-duration">-</span></p>
+                        <p><i class="fas fa-gas-pump"></i> Yakıt Maliyeti: <span id="fuel-cost">-</span></p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="contact" class="contact-section">
+        <h2><i class="fas fa-envelope"></i> İletişim</h2>
+        <div class="contact-container">
+            <div class="contact-info">
+                <h3>Bize Ulaşın</h3>
+                <p><i class="fas fa-envelope"></i> E-posta: iletisim@turistrehberim.com</p>
+                <p><i class="fas fa-phone"></i> Telefon: +90 (555) 123 45 67</p>
+                <p><i class="fas fa-map-marker-alt"></i> Adres: İstanbul, Türkiye</p>
+            </div>
+            <form class="contact-form">
+                <input type="text" placeholder="Adınız" required>
+                <input type="email" placeholder="E-posta Adresiniz" required>
+                <textarea placeholder="Mesajınız" required></textarea>
+                <button type="submit"><i class="fas fa-paper-plane"></i> Gönder</button>
+            </form>
+        </div>
+    </section>
+
+    <div class="payment-methods">
+        <h3>Ödeme Yöntemleri</h3>
+        <div class="payment-icons">
+            <i class="fab fa-cc-visa" title="Visa"></i>
+            <i class="fab fa-cc-mastercard" title="Mastercard"></i>
+            <i class="fab fa-cc-amex" title="American Express"></i>
+            <i class="fab fa-cc-paypal" title="PayPal"></i>
+            <i class="fab fa-cc-apple-pay" title="Apple Pay"></i>
+            <i class="fab fa-cc-google-pay" title="Google Pay"></i>
+            <i class="fab fa-cc-stripe" title="Stripe"></i>
+            <i class="fab fa-cc-amex" title="American Express"></i>
+            <i class="fab fa-cc-discover" title="Discover"></i>
+            <i class="fab fa-cc-jcb" title="JCB"></i>
+        </div>
+    </div>
+
+    <footer>
+        <div class="footer-content">
+            <div class="footer-section">
+                <h3>Turist Rehberim</h3>
+                <p>Profesyonel tur rehberleri ile unutulmaz deneyimler yaşayın.</p>
+            </div>
+            <div class="footer-section">
+                <h3>Hızlı Bağlantılar</h3>
+                <a href="#home">Ana Sayfa</a>
+                <a href="#guides">Rehberler</a>
+                <a href="#create-tour">Tur Oluştur</a>
+                <a href="#contact">İletişim</a>
+            </div>
+            <div class="footer-section">
+                <h3>Sosyal Medya</h3>
+                <div class="social-links">
+                    <a href="#"><i class="fab fa-facebook"></i></a>
+                    <a href="#"><i class="fab fa-twitter"></i></a>
+                    <a href="#"><i class="fab fa-instagram"></i></a>
+                    <a href="#"><i class="fab fa-linkedin"></i></a>
+                </div>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2025 Turist Rehberim. Tüm hakları saklıdır.</p>
+        </div>
+    </footer>
+    <script src="script.js"></script>
+</body>
+</html> 
